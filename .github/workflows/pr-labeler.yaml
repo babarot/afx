@@ -1,19 +1,29 @@
 name: PR Labeler
 
+# Why pull_request and not pull_request_target:
+#
+# GitHub blocks pull_request_target in public repositories by default
+# (https://gh.io/securely-using-pull_request_target#default-policy-for-pull_request_target),
+# and allowing it again takes an Actions policy in every repository.
+# Under pull_request, a PR from a fork gets a read-only token, so this
+# workflow fails there with "Resource not accessible by integration" and
+# the PR gets no labels. Nearly every PR here comes from a branch of the
+# repository itself, so that is accepted.
 on:
   pull_request:
     types: [opened, synchronize]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
 
 jobs:
   label:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
-      - uses: actions/labeler@634933edcd8ababfe52f92936142cc22ac488b1b # v6.0.1
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
         with:
           configuration-path: .github/pr-labeler.yaml
           sync-labels: true
