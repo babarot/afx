@@ -7,3 +7,4 @@
 	changelog = true
 	majorLabels = tagpr:major
 	minorLabels = kind/breaking-change,kind/feature,kind/deprecation
+	release = draft
